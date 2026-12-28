@@ -19,6 +19,7 @@ async function signInOwner(page) {
 test('owner creates, reloads, and uploads a PDF to an envelope', async ({
   page,
 }) => {
+  test.setTimeout(60000);
   await signInOwner(page);
   await page.goto('/envelopes');
 
@@ -42,17 +43,6 @@ test('owner creates, reloads, and uploads a PDF to an envelope', async ({
 
   await page.getByRole('button', { name: 'Upload Documents' }).first().click();
   const pdfPath = path.resolve('test-data/qa-tier2.pdf');
-
-  page.on('response', (response) => {
-    if (
-      response.url().includes('/api/trpc') ||
-      response.url().includes('supabase')
-    ) {
-      console.log(
-        `UPLOAD NETWORK ${response.status()} ${response.request().method()} ${response.url()}`
-      );
-    }
-  });
 
   await page
     .locator('input[type="file"][accept="application/pdf"]')

@@ -13,6 +13,7 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "pdf-lib": "^1.17.1"
   }
 }
